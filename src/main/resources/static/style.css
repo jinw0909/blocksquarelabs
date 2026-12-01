@@ -1835,3 +1835,165 @@ section {
     height: 12px;
   }
 }
+
+
+/* ==========================================================================
+   Hamburger menu / Mobile drawer navigation
+   ========================================================================== */
+
+.menu-toggle,
+.nav-overlay {
+  display: none;
+}
+
+@media (max-width: 769px) {
+
+  /* 헤더를 한 줄로 변경 */
+  .site-header {
+    height: 4.5rem;
+  }
+
+  .header-inner {
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+  }
+
+  .brand {
+    align-self: center;
+    width: 150px;
+  }
+
+  .lang-menu {
+    z-index: 1;
+  }
+
+  .lang-trigger {
+    padding: 6px 8px;
+  }
+
+  /* 햄버거 버튼 */
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    position: relative;
+    z-index: 30;
+
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.3s ease,
+    opacity 0.3s ease;
+  }
+
+  /* 메뉴가 열리면 X 버튼으로 전환 */
+  .menu-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* 사이드 네비게이션 */
+  .nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+
+    width: min(82vw, 320px);
+    padding: 90px 24px 30px;
+    margin: 0;
+
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 0;
+
+    font-size: 18px;
+    background: #101319;
+    border-left: 1px solid var(--line);
+    overflow-y: auto;
+
+    transform: translateX(100%);
+    visibility: hidden;
+
+    transition: transform 0.3s ease,
+    visibility 0.3s ease;
+  }
+
+  .nav.open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .nav a {
+    padding: 20px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .nav a.active {
+    color: var(--blue);
+  }
+
+  /* 배경 오버레이 */
+  .nav-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.3s ease,
+    visibility 0.3s ease;
+  }
+
+  .nav-overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* 메뉴가 열린 동안 배경 스크롤 방지 */
+  html.mobile-menu-open {
+    overflow: hidden;
+  }
+
+  html.mobile-menu-open body {
+    overflow: visible;
+  }
+
+  /* 변경된 헤더 높이에 맞춰 보정 */
+  .hero {
+    height: calc(100svh - 4.5rem);
+  }
+
+  #top,
+  section {
+    scroll-margin-top: 4.5rem;
+  }
+}

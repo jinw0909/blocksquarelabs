@@ -39,7 +39,7 @@
         <a class="brand" href="#top" aria-label="Blocksquare Labs home" data-i18n-attr="aria-label:brand.ariaLabel">
             <img src="assets/logo_blue.png" alt="logo">
         </a>
-        <nav class="nav" aria-label="Primary menu">
+        <nav class="nav" id="primaryNav" aria-label="Primary menu">
             <a href="#top" class="active">Home</a>
             <a href="#about">About</a>
             <a href="#services">Services</a>
@@ -69,7 +69,21 @@
                 <button type="button" class="lang-option" data-language="cn">CN</button>
             </div>
         </div>
+
+        <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Menu"
+                aria-controls="primaryNav"
+                aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </div>
+    <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
 </header>
 
 <!-- 메인 콘텐츠 시작 -->

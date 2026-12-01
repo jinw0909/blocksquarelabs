@@ -309,6 +309,66 @@ updateActiveNavByScroll();
 
 
 /* ==============================
+   Mobile drawer navigation
+============================== */
+
+const menuToggle = document.querySelector("#menuToggle");
+const primaryNav = document.querySelector("#primaryNav");
+const navOverlay = document.querySelector("#navOverlay");
+
+function setMobileMenu(open) {
+  menuToggle.classList.toggle("active", open);
+  primaryNav.classList.toggle("open", open);
+  navOverlay.classList.toggle("show", open);
+
+  document.documentElement.classList.toggle(
+      "mobile-menu-open",
+      open
+  );
+
+  menuToggle.setAttribute("aria-expanded", String(open));
+}
+
+// 햄버거 버튼 클릭
+menuToggle.addEventListener("click", () => {
+  const isOpen = primaryNav.classList.contains("open");
+  setMobileMenu(!isOpen);
+});
+
+// 배경 클릭 시 닫기
+navOverlay.addEventListener("click", () => {
+  setMobileMenu(false);
+  menuToggle.focus();
+});
+
+// 메뉴 클릭 시 닫기
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    setMobileMenu(false);
+  });
+});
+
+// ESC 키로 닫기
+document.addEventListener("keydown", (event) => {
+  if (
+      event.key === "Escape" &&
+      primaryNav.classList.contains("open")
+  ) {
+    setMobileMenu(false);
+    menuToggle.focus();
+  }
+});
+
+// PC 화면으로 전환 시 초기화
+window.matchMedia("(max-width: 769px)")
+    .addEventListener("change", (event) => {
+      if (!event.matches) {
+        setMobileMenu(false);
+      }
+    });
+
+
+/* ==============================
    Contact form / success modal
 ============================== */
 
